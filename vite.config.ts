@@ -5,7 +5,9 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const base = process.env.BASE_URL || './';
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -24,8 +26,8 @@ export default defineConfig(() => {
           name: 'VaultCheck Pro — Zero-Telemetry Vault & Password Auditor',
           short_name: 'VaultCheck',
           description: '100% автономный офлайн-аудит паролей и криптографическая проверка безопасности.',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           display: 'standalone',
           background_color: '#020617',
           theme_color: '#0f172a',
@@ -33,25 +35,25 @@ export default defineConfig(() => {
           categories: ['security', 'utilities'],
           icons: [
             {
-              src: '/icons/icon-192.png',
+              src: 'icons/icon-192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/icons/icon-512.png',
+              src: 'icons/icon-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/icons/icon-maskable-512.png',
+              src: 'icons/icon-maskable-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
             },
             {
-              src: '/icons/icon.svg',
+              src: 'icons/icon.svg',
               sizes: 'any',
               type: 'image/svg+xml',
               purpose: 'any maskable',
@@ -64,11 +66,10 @@ export default defineConfig(() => {
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
-          navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/(?:sw\.js|manifest\.json|favicon\.ico|apple-touch-icon\.png|icons\/|assets\/)/],
+          navigateFallback: null,
           runtimeCaching: [
             {
-              urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/icons/'),
+              urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.includes('/icons/'),
               handler: 'CacheFirst',
               options: {
                 cacheName: 'vaultcheck-static-icons',

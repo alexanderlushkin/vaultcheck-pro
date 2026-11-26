@@ -161,7 +161,13 @@ export default function App() {
     document.title = tr('appTitle', lang);
   }, [lang]);
 
-  const [activeTab, setActiveTabState] = useState<ActiveTab>('analyzer');
+  const [activeTab, setActiveTabState] = useState<ActiveTab>(() => {
+    try {
+      const hash = window.location.hash.replace('#', '') as ActiveTab;
+      if (TAB_ORDER.includes(hash)) return hash;
+    } catch {}
+    return 'analyzer';
+  });
   const [tabDirection, setTabDirection] = useState<number>(1);
   const setActiveTab = useCallback(
     (nextTab: ActiveTab) => {
@@ -171,6 +177,9 @@ export default function App() {
           const nextIdx = TAB_ORDER.indexOf(nextTab);
           setTabDirection(nextIdx >= prevIdx ? 1 : -1);
           cyberAudio.playToggle(true);
+          try {
+            window.location.hash = nextTab;
+          } catch {}
         }
         return nextTab;
       });
