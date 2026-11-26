@@ -28,8 +28,8 @@ VaultCheck Pro — прогрессивное веб-приложение (PWA) 
 
 1. Клонируйте репозиторий:
    ```bash
-   git clone https://github.com/<username>/<repo>.git
-   cd <repo>
+   git clone https://github.com/alexanderlushkin/vaultcheck-pro.git
+   cd vaultcheck-pro
    ```
 
 2. Установите зависимости:
